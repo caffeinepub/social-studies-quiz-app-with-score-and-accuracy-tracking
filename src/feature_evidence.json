@@ -1,0 +1,127 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-core-quiz-gameplay-ui-a-start-screen-question-view-one-question-at-a-time-with-multiple-choice-answers-progress-indicator-e-g-question-3-of-10-and-navigation-to-submit-an-answer-and-advance-to-the-next-question",
+      "featureTitle": "Create the core quiz gameplay UI: a start screen, question view (one question at a time with multiple-choice answers), progress indicator (e.g., “Question 3 of 10”), and navigation to submit an answer and advance to the next question.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/quiz/components/ProgressHeader.tsx",
+        "frontend/src/features/quiz/components/QuestionView.tsx",
+        "frontend/src/features/quiz/components/StartScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-scoring-and-accuracy-system-in-the-quiz-flow-track-total-questions-answered-number-correct-score-numeric-and-accuracy-percentage-display-these-in-a-results-screen-at-the-end-of-the-quiz",
+      "featureTitle": "Implement the scoring and accuracy system in the quiz flow: track total questions answered, number correct, score (numeric), and accuracy percentage; display these in a results screen at the end of the quiz.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/quiz/components/ResultsScreen.tsx",
+        "frontend/src/features/quiz/state/score.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-answer-submission-and-validation-via-backend-expose-an-update-method-that-accepts-quiz-session-identifier-question-id-selected-option-index-and-returns-whether-the-answer-is-correct-plus-updated-aggregates-needed-for-score-accuracy-display",
+      "featureTitle": "Implement answer submission and validation via backend: expose an update method that accepts (quiz session identifier, question id, selected option index) and returns whether the answer is correct plus updated aggregates needed for score/accuracy display.",
+      "files": [
+        "frontend/src/features/quiz/components/ProgressHeader.tsx",
+        "frontend/src/features/quiz/components/QuestionView.tsx",
+        "frontend/src/features/quiz/hooks/useQuizSession.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-play-again-flow-that-resets-the-session-state-and-starts-a-new-quiz-showing-fresh-progress-and-recalculated-score-accuracy-for-the-new-run",
+      "featureTitle": "Add a “Play again” flow that resets the session state and starts a new quiz, showing fresh progress and recalculated score/accuracy for the new run.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/quiz/components/ResultsScreen.tsx",
+        "frontend/src/features/quiz/hooks/useQuizSession.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-distinct-visual-theme-across-the-app-colors-typography-layout-appropriate-for-an-educational-social-studies-quiz-avoid-blue-purple-as-primary-brand-colors",
+      "featureTitle": "Apply a coherent, distinct visual theme across the app (colors, typography, layout) appropriate for an educational Social Studies quiz. Avoid blue/purple as primary brand colors.",
+      "files": [
+        "frontend/src/features/quiz/components/QuestionView.tsx",
+        "frontend/src/features/quiz/components/ResultsScreen.tsx",
+        "frontend/src/features/quiz/components/StartScreen.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-required-generated-static-images-to-the-frontend-and-render-them-in-the-ui-store-under-frontend-public-assets-generated",
+      "featureTitle": "Add required generated static images to the frontend and render them in the UI (store under frontend/public/assets/generated).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/quiz/components/StartScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

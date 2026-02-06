@@ -1,0 +1,158 @@
+{
+  "kind": "build_request",
+  "title": "Social Studies Quiz App with Score and Accuracy Tracking",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the core quiz gameplay UI: a start screen, question view (one question at a time with multiple-choice answers), progress indicator (e.g., “Question 3 of 10”), and navigation to submit an answer and advance to the next question.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a Social studies quiz app with score and accuracy system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can start a quiz session from the start screen",
+        "Each question shows exactly one prompt and a list of selectable answers",
+        "After submitting an answer, the UI advances to the next question until the quiz ends",
+        "UI displays current question index and total question count"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the scoring and accuracy system in the quiz flow: track total questions answered, number correct, score (numeric), and accuracy percentage; display these in a results screen at the end of the quiz.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a Social studies quiz app with score and accuracy system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "During a quiz session, the app tracks correct answers and total answered",
+        "At quiz completion, results screen shows: total correct, total questions, score, and accuracy percentage",
+        "Accuracy is computed as (correct/total)*100 and is displayed with a clear percent format",
+        "Score calculation is deterministic and consistent across runs for the same answers (define a simple rule such as 1 point per correct answer)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add backend support for serving a Social Studies question bank: expose a query method to fetch a quiz (fixed length, e.g., 10 questions) containing question text, answer options, and the correct answer index (not directly exposed to the client).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a Social studies quiz app with score and accuracy system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides a method to fetch a quiz with N questions",
+        "Question payload to frontend includes: question id, prompt, and answer options",
+        "Correct answers are not returned to the frontend in the quiz payload",
+        "Question bank contains Social Studies content (e.g., civics, geography, history) and at least 20 questions to support variety"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement answer submission and validation via backend: expose an update method that accepts (quiz session identifier, question id, selected option index) and returns whether the answer is correct plus updated aggregates needed for score/accuracy display.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a Social studies quiz app with score and accuracy system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Frontend submits each answer to the backend for validation",
+        "Backend returns per-answer correctness and updated running totals (correct count and answered count at minimum)",
+        "Frontend UI updates score/accuracy indicators immediately after receiving the backend response",
+        "User cannot submit multiple answers for the same question within a session (enforced by backend or by backend response logic)"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a “Play again” flow that resets the session state and starts a new quiz, showing fresh progress and recalculated score/accuracy for the new run.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a Social studies quiz app with score and accuracy system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Results screen includes a “Play again” action",
+        "Starting a new run clears previous selections, progress, score, and accuracy from the UI",
+        "A new quiz session is created and questions are re-fetched/initialized"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a coherent, distinct visual theme across the app (colors, typography, layout) appropriate for an educational Social Studies quiz. Avoid blue/purple as primary brand colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The start, question, and results screens share a consistent visual system (type scale, spacing, components)",
+        "Primary brand palette does not use blue/purple as the main accent",
+        "UI looks polished and readable on both mobile and desktop widths"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add required generated static images to the frontend and render them in the UI (store under frontend/public/assets/generated).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are present under frontend/public/assets/generated",
+        "Start screen renders the generated logo/wordmark image",
+        "The app background or header uses the generated pattern/hero image without routing it through the backend"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo",
+    "Do not modify files under frontend/src/components/ui",
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx"
+  ],
+  "nonGoals": [
+    "Third-party authentication providers (only Internet Identity is allowed, but not required for this build)",
+    "Real-time multiplayer or live leaderboards",
+    "External databases or third-party quiz APIs"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Social Studies quiz logo/wordmark with simple educational iconography, warm earthy palette (quiz-logo.dim_512x512.png)",
+      "Subtle parchment-style background pattern with light texture, non-distracting (quiz-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

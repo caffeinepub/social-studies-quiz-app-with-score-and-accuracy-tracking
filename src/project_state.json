@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a social studies quiz app featuring a scoring system and accuracy tracking.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Social Studies quiz logo/wordmark with simple educational iconography, warm earthy palette (quiz-logo.dim_512x512.png)\n- Subtle parchment-style background pattern with light texture, non-distracting (quiz-bg.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-core-quiz-gameplay-ui-a-start-screen-question-view-one-question-at-a-time-with-multiple-choice-answers-progress-indicator-e-g-question-3-of-10-and-navigation-to-submit-an-answer-and-advance-to-the-next-question",
+      "title": "Create the core quiz gameplay UI: a start screen, question view (one question at a time with multiple-choice answers), progress indicator (e.g., “Question 3 of 10”), and navigation to submit an answer and advance to the next question.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-scoring-and-accuracy-system-in-the-quiz-flow-track-total-questions-answered-number-correct-score-numeric-and-accuracy-percentage-display-these-in-a-results-screen-at-the-end-of-the-quiz",
+      "title": "Implement the scoring and accuracy system in the quiz flow: track total questions answered, number correct, score (numeric), and accuracy percentage; display these in a results screen at the end of the quiz.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-answer-submission-and-validation-via-backend-expose-an-update-method-that-accepts-quiz-session-identifier-question-id-selected-option-index-and-returns-whether-the-answer-is-correct-plus-updated-aggregates-needed-for-score-accuracy-display",
+      "title": "Implement answer submission and validation via backend: expose an update method that accepts (quiz session identifier, question id, selected option index) and returns whether the answer is correct plus updated aggregates needed for score/accuracy display.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-play-again-flow-that-resets-the-session-state-and-starts-a-new-quiz-showing-fresh-progress-and-recalculated-score-accuracy-for-the-new-run",
+      "title": "Add a “Play again” flow that resets the session state and starts a new quiz, showing fresh progress and recalculated score/accuracy for the new run.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-distinct-visual-theme-across-the-app-colors-typography-layout-appropriate-for-an-educational-social-studies-quiz-avoid-blue-purple-as-primary-brand-colors",
+      "title": "Apply a coherent, distinct visual theme across the app (colors, typography, layout) appropriate for an educational Social Studies quiz. Avoid blue/purple as primary brand colors.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-required-generated-static-images-to-the-frontend-and-render-them-in-the-ui-store-under-frontend-public-assets-generated",
+      "title": "Add required generated static images to the frontend and render them in the UI (store under frontend/public/assets/generated).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a social studies quiz app with a score system and accuracy tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add backend support for serving a Social Studies question bank: expose a query method to fetch a quiz (fixed length, e.g., 10 questions) containing question text, answer options, and the correct answer index (not directly exposed to the client).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Social Studies Quiz App with Score and Accuracy Tracking",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

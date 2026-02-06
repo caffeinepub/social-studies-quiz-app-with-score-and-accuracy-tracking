@@ -1,0 +1,191 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Social Studies Quiz App (Frontend) — Quiz Flow, Scoring, Theme, and Generated Images",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create core quiz gameplay UI with start screen, single-question view, progress indicator, and next-question flow.",
+      "acceptanceCriteria": [
+        "User can start a quiz session from the start screen",
+        "Each question shows exactly one prompt and a list of selectable answers",
+        "After submitting an answer, the UI advances to the next question until the quiz ends",
+        "UI displays current question index and total question count"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Implement the app’s quiz screen-state machine (Start -> In-Progress -> Results) and wire navigation between screens, including the progress indicator (e.g., “Question 3 of 10”). Use shadcn-ui components (e.g., Card/Button/Progress) to structure the start screen and question view; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/StartScreen.tsx",
+          "operation": "create",
+          "description": "Create the start screen UI with a clear call-to-action to begin a quiz. Use shadcn-ui components (e.g., Button/Card) for layout and actions; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/QuestionView.tsx",
+          "operation": "create",
+          "description": "Create the question view that renders exactly one question prompt, multiple-choice options, a selected state, and a submit/continue control. Use shadcn-ui components (e.g., RadioGroup/Button/Card) to present selectable answers accessibly; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/ProgressHeader.tsx",
+          "operation": "create",
+          "description": "Add a reusable progress header showing current question index and total question count, optionally with a visual progress indicator. Use shadcn-ui components (e.g., Progress) for consistent progress display; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement scoring and accuracy tracking across the quiz flow and display results at the end.",
+      "acceptanceCriteria": [
+        "During a quiz session, the app tracks correct answers and total answered",
+        "At quiz completion, results screen shows: total correct, total questions, score, and accuracy percentage",
+        "Accuracy is computed as (correct/total)*100 and is displayed with a clear percent format",
+        "Score calculation is deterministic and consistent across runs for the same answers (define a simple rule such as 1 point per correct answer)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/quiz/state/score.ts",
+          "operation": "create",
+          "description": "Add pure helper logic to compute deterministic score (e.g., 1 point per correct), and accuracy percentage formatting from running totals."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/ResultsScreen.tsx",
+          "operation": "create",
+          "description": "Create a results screen that displays total correct, total questions, numeric score, and a clearly formatted accuracy percentage. Use shadcn-ui components (e.g., Card/Button) for a polished results layout; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire score/accuracy state into the quiz flow and render the results screen at completion, ensuring totals shown match the tracked state and accuracy format is consistent."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Submit answers to the backend for validation and update running score/accuracy immediately from the backend response; prevent double-submission per question.",
+      "acceptanceCriteria": [
+        "Frontend submits each answer to the backend for validation",
+        "Backend returns per-answer correctness and updated running totals (correct count and answered count at minimum)",
+        "Frontend UI updates score/accuracy indicators immediately after receiving the backend response",
+        "User cannot submit multiple answers for the same question within a session (enforced by backend or by backend response logic)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/quiz/hooks/useQuizSession.ts",
+          "operation": "create",
+          "description": "Implement quiz-session orchestration using the existing backend actor (via useActor): start a session, load a set of questions for the run, submit answers for validation, and expose running aggregates (answered/correct/score). Ensure the hook disables/rejects repeat submissions for the same question on the client side."
+        },
+        {
+          "path": "frontend/src/features/quiz/api/quizApi.ts",
+          "operation": "create",
+          "description": "Create a small frontend wrapper around the backend actor calls needed by the quiz flow (start session, fetch question bank, submit answer) to keep UI components lean."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/QuestionView.tsx",
+          "operation": "modify",
+          "description": "Wire answer selection + submit to call the quiz session hook (which calls the backend for validation), then update UI immediately based on the response (e.g., correctness feedback and updated running totals). Use shadcn-ui components for feedback styling (e.g., Alert/Badge) if available; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/ProgressHeader.tsx",
+          "operation": "modify",
+          "description": "Display running totals (answered/correct and/or score/accuracy) in the header area and refresh them immediately after each backend-validated answer."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add a Play again flow that resets session state and starts a fresh quiz run with reinitialized questions and aggregates.",
+      "acceptanceCriteria": [
+        "Results screen includes a “Play again” action",
+        "Starting a new run clears previous selections, progress, score, and accuracy from the UI",
+        "A new quiz session is created and questions are re-fetched/initialized"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/quiz/components/ResultsScreen.tsx",
+          "operation": "modify",
+          "description": "Add a “Play again” action that triggers a full reset and starts a new run (delegating to the quiz session hook). Use shadcn-ui Button for the primary action; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/quiz/hooks/useQuizSession.ts",
+          "operation": "modify",
+          "description": "Add a reset/new-run function that clears local session state (selected answers, current index, aggregates) and initializes a new backend session and fresh question set."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Play again action to transition from Results back into a newly started quiz flow, ensuring prior run state is not visible after restart."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a coherent educational Social Studies theme across screens with an earthy palette (no blue/purple primary) and responsive layout.",
+      "acceptanceCriteria": [
+        "The start, question, and results screens share a consistent visual system (type scale, spacing, components)",
+        "Primary brand palette does not use blue/purple as the main accent",
+        "UI looks polished and readable on both mobile and desktop widths"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global styling entry with Tailwind directives and CSS variables for a warm, earthy theme (e.g., parchment background, green/amber accents) ensuring primary accents are not blue/purple."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust theme tokens (via existing CSS variable-based setup) and any needed Tailwind extensions to support the app’s earthy palette and consistent typography/spacing scales."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/StartScreen.tsx",
+          "operation": "modify",
+          "description": "Apply consistent themed layout and responsive spacing/typography using Tailwind utility classes and shadcn-ui building blocks; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/QuestionView.tsx",
+          "operation": "modify",
+          "description": "Apply consistent themed layout and responsive styling for question prompt, options, and actions using Tailwind + shadcn-ui; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/ResultsScreen.tsx",
+          "operation": "modify",
+          "description": "Apply consistent themed layout and responsive styling for results summary and actions using Tailwind + shadcn-ui; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add required generated static images under frontend/public/assets/generated and render them in the UI (logo on start screen, background or header pattern).",
+      "acceptanceCriteria": [
+        "Generated images are present under frontend/public/assets/generated",
+        "Start screen renders the generated logo/wordmark image",
+        "The app background or header uses the generated pattern/hero image without routing it through the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/quiz-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static image asset at the required location: frontend/public/assets/generated/quiz-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/quiz-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated static image asset at the required location: frontend/public/assets/generated/quiz-bg.dim_1920x1080.png."
+        },
+        {
+          "path": "frontend/src/features/quiz/components/StartScreen.tsx",
+          "operation": "modify",
+          "description": "Render the generated logo/wordmark image from frontend/public/assets/generated/quiz-logo.dim_512x512.png in the start screen UI (as a static asset, not via backend)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the generated background/pattern image from frontend/public/assets/generated/quiz-bg.dim_1920x1080.png to the app shell (e.g., background or header) as a static asset, without routing through the backend."
+        }
+      ]
+    }
+  ]
+}

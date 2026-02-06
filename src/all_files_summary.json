@@ -1,0 +1,20 @@
+{
+  "backend/main.mo": "Motoko canister storing quiz questions, managing quiz sessions, validating answers, and tracking leaderboard scores.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features to related frontend files, components, and test IDs.",
+  "frontend-file-summaries.txt": "Prewritten summaries describing the purpose of key frontend React components, hooks, and configuration files.",
+  "frontend/index.css": "Global Tailwind-based stylesheet defining color tokens, themes, and base styles for light and dark modes.",
+  "frontend/index.html": "Basic HTML entry point mounting the React app and loading the main script.",
+  "frontend/src/App.tsx": "Top-level React component managing quiz flow (start, playing, results) and integrating session logic and layout.",
+  "frontend/src/features/quiz/components/ProgressHeader.tsx": "UI component showing quiz progress, score, and accuracy with a progress bar and metric cards.",
+  "frontend/src/features/quiz/components/QuestionView.tsx": "Component displaying a single question with answer submission, feedback, and navigation to the next step.",
+  "frontend/src/features/quiz/components/ResultsScreen.tsx": "Displays the quiz completion screen showing score, correct answers, accuracy, and a play-again button with performance messaging.",
+  "frontend/src/features/quiz/components/StartScreen.tsx": "Renders the quiz start screen with feature highlights and a button to begin loading a new quiz session.",
+  "frontend/src/features/quiz/hooks/useQuizSession.ts": "Manages quiz session state, including starting a quiz, submitting answers, tracking progress, and navigating questions.",
+  "frontend/src/features/quiz/state/score.ts": "Provides helper functions to calculate accuracy and score from quiz results.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages a backend actor instance tied to Internet Identity, refreshing dependent queries on identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements Internet Identity authentication context, handling login, identity persistence, and state management.",
+  "frontend/src/index.css": "Defines Tailwind base styles and custom color variables for light and dark themes.",
+  "frontend/src/main.tsx": "Bootstraps the React app with query and identity providers and global styles.",
+  "frontend/tailwind.config.js": "Configures Tailwind with custom colors, typography, animations, and extended theme settings.",
+  "project_state.json": "Describes the project’s quiz-app state, including features for core gameplay, scoring, backend validation, theming, and image requirements. Also lists pending feature requests and metadata like schema version and known issues."
+}

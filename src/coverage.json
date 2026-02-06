@@ -1,0 +1,227 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T13:48:47.693Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 7,
+    "implemented": 6,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create the core quiz gameplay UI: a start screen, question view (one question at a time with multiple-choice answers), progress indicator (e.g., “Question 3 of 10”), and navigation to submit an answer and advance to the next question.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/features/quiz/components/StartScreen.tsx",
+          "frontend/src/features/quiz/components/QuestionView.tsx",
+          "frontend/src/features/quiz/components/ProgressHeader.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/features/quiz/components/StartScreen.tsx",
+          "frontend/src/features/quiz/components/QuestionView.tsx",
+          "frontend/src/features/quiz/components/ProgressHeader.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement the scoring and accuracy system in the quiz flow: track total questions answered, number correct, score (numeric), and accuracy percentage; display these in a results screen at the end of the quiz.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/quiz/state/score.ts",
+          "frontend/src/features/quiz/components/ResultsScreen.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/quiz/state/score.ts",
+          "frontend/src/features/quiz/components/ResultsScreen.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Add backend support for serving a Social Studies question bank: expose a query method to fetch a quiz (fixed length, e.g., 10 questions) containing question text, answer options, and the correct answer index (not directly exposed to the client).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement answer submission and validation via backend: expose an update method that accepts (quiz session identifier, question id, selected option index) and returns whether the answer is correct plus updated aggregates needed for score/accuracy display.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/quiz/hooks/useQuizSession.ts",
+          "frontend/src/features/quiz/api/quizApi.ts",
+          "frontend/src/features/quiz/components/QuestionView.tsx",
+          "frontend/src/features/quiz/components/ProgressHeader.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/quiz/hooks/useQuizSession.ts",
+          "frontend/src/features/quiz/components/QuestionView.tsx",
+          "frontend/src/features/quiz/components/ProgressHeader.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Add a “Play again” flow that resets the session state and starts a new quiz, showing fresh progress and recalculated score/accuracy for the new run.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/quiz/components/ResultsScreen.tsx",
+          "frontend/src/features/quiz/hooks/useQuizSession.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/quiz/components/ResultsScreen.tsx",
+          "frontend/src/features/quiz/hooks/useQuizSession.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Apply a coherent, distinct visual theme across the app (colors, typography, layout) appropriate for an educational Social Studies quiz. Avoid blue/purple as primary brand colors.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/features/quiz/components/StartScreen.tsx",
+          "frontend/src/features/quiz/components/QuestionView.tsx",
+          "frontend/src/features/quiz/components/ResultsScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/features/quiz/components/StartScreen.tsx",
+          "frontend/src/features/quiz/components/QuestionView.tsx",
+          "frontend/src/features/quiz/components/ResultsScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Add required generated static images to the frontend and render them in the UI (store under frontend/public/assets/generated).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/quiz-logo.dim_512x512.png",
+          "frontend/public/assets/generated/quiz-bg.dim_1920x1080.png",
+          "frontend/src/features/quiz/components/StartScreen.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/quiz-logo.dim_512x512.png",
+          "frontend/public/assets/generated/quiz-bg.dim_1920x1080.png",
+          "frontend/src/features/quiz/components/StartScreen.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/quiz-bg.dim_1920x1080.png",
+    "frontend/public/assets/generated/quiz-logo.dim_512x512.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/features/quiz/components/ProgressHeader.tsx",
+    "frontend/src/features/quiz/components/QuestionView.tsx",
+    "frontend/src/features/quiz/components/ResultsScreen.tsx",
+    "frontend/src/features/quiz/components/StartScreen.tsx",
+    "frontend/src/features/quiz/hooks/useQuizSession.ts",
+    "frontend/src/features/quiz/state/score.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

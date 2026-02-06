@@ -1,0 +1,11 @@
+{
+  "frontend/src/App.tsx": "Main application component managing quiz state machine (start/playing/results) with background pattern and footer.",
+  "frontend/src/features/quiz/hooks/useQuizSession.ts": "Custom hook managing quiz session state, backend interactions for starting quiz, fetching questions, and submitting answers with real-time score tracking.",
+  "frontend/src/features/quiz/components/StartScreen.tsx": "Welcome screen component displaying quiz logo, feature highlights, and start button.",
+  "frontend/src/features/quiz/components/QuestionView.tsx": "Question display component with radio button options, answer submission, immediate feedback, and navigation to next question.",
+  "frontend/src/features/quiz/components/ProgressHeader.tsx": "Progress tracking component showing current question number, progress bar, score, and accuracy percentage.",
+  "frontend/src/features/quiz/components/ResultsScreen.tsx": "Final results screen displaying total score, correct answers, accuracy percentage, performance message, and play again button.",
+  "frontend/src/features/quiz/state/score.ts": "Pure utility functions for calculating and formatting quiz score and accuracy percentage.",
+  "frontend/src/index.css": "Global styles with warm earthy OKLCH color palette (forest green primary, parchment backgrounds, amber accents) for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom fonts (Inter/Merriweather), extended color tokens, border radius, and shadow utilities."
+}
